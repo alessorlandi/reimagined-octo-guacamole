@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o FogliaLauncher.zip
+      - run: sed -i 's/stop(); left =/stop(); this@MainActivity.left =/' app/src/main/java/com/foglia/launcher/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
